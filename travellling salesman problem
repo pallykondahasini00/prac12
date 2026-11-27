@@ -1,0 +1,46 @@
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+#define V 4
+#define INF 99999
+
+int tsp(int graph[V][V], int mask, int pos)
+{
+    // If all cities are visited, return to start
+    if (mask == (1 << V) - 1)
+        return graph[pos][0];
+
+    int ans = INF;
+
+    // Visit unvisited cities
+    for (int city = 0; city < V; city++)
+    {
+        if ((mask & (1 << city)) == 0)
+        {
+            int newCost = graph[pos][city] +
+                tsp(graph, mask | (1 << city), city);
+
+            ans = min(ans, newCost);
+        }
+    }
+
+    return ans;
+}
+
+int main()
+{
+    int graph[V][V] = {
+        {0,  10, 15, 20},
+        {10, 0,  35, 25},
+        {15, 35, 0,  30},
+        {20, 25, 30, 0}
+    };
+
+    int result = tsp(graph, 1, 0);
+
+    cout << "Minimum Travelling Cost = " << result;
+
+    return 0;
+}
